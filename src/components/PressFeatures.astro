@@ -1,0 +1,66 @@
+---
+interface Props {
+  lang?: "en" | "it";
+}
+const { lang = "en" } = Astro.props;
+const isIt = lang === "it";
+const features = [
+  {
+    publication: "Objects Mag",
+    country: isIt ? "Italia" : "Italy",
+    year: "2026",
+    title: "La delicata immaginazione di Mary Zangone",
+    href: "https://www.objectsmag.it/la-delicata-immaginazione-di-mary-zangone/",
+    image: "/images/press/objects-mag.jpg",
+    alt: isIt ? "Figura immersa in un lago alpino" : "Figure immersed in an alpine lake",
+    width: 840,
+    height: 1050,
+    cta: isIt ? "Leggi l’articolo" : "Read the feature",
+    language: "it",
+  },
+  {
+    publication: "VoyageLA Magazine",
+    country: "USA",
+    year: "2026",
+    title: "Life & Work with Maria Zangone",
+    href: "https://voyagela.com/interview/life-work-with-maria-zangone/",
+    image: "/images/press/voyagela.webp",
+    alt: isIt ? "Ritratto surreale di Mary Zangone con una mela sospesa" : "Surreal portrait of Mary Zangone with a suspended apple",
+    width: 1000,
+    height: 1250,
+    cta: isIt ? "Leggi l’intervista" : "Read the interview",
+    language: "en",
+  },
+];
+---
+<section class="msz-press" id="press" aria-labelledby="press-title">
+  <h2 id="press-title">{isIt ? "Stampa & interviste" : "Press & Interviews"}</h2>
+  <p class="msz-press-intro">
+    {isIt
+      ? "Una selezione di pubblicazioni editoriali che raccontano il mio percorso creativo e la mia ricerca artistica."
+      : "Selected editorial features exploring my creative journey and artistic practice."}
+  </p>
+  <div class="msz-press-grid">
+    {features.map((feature) => (
+      <article class="msz-press-card">
+        <a
+          class="msz-press-link"
+          href={feature.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          hreflang={feature.language}
+        >
+          <div class="msz-press-image">
+            <img src={feature.image} width={feature.width} height={feature.height}
+              alt={feature.alt} loading="lazy" decoding="async" />
+          </div>
+          <div class="msz-press-content">
+            <p class="msz-press-meta">{feature.publication} · {feature.country} · {feature.year}</p>
+            <h3 lang={feature.language}>{feature.title}</h3>
+            <span class="msz-press-cta">{feature.cta} <span class="msz-press-arrow" aria-hidden="true"></span></span>
+          </div>
+        </a>
+      </article>
+    ))}
+  </div>
+</section>

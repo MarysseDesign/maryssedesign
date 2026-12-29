@@ -8,6 +8,7 @@ export const it = {
     brandBoutique: "Brand Boutique",
     artworks: "Opere",
     collaborations: "Collaborazioni",
+    press: "Stampa",
     aboutMarysszang: "About Marysszang",
   },
   cta: {

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import PressFeatures from "@/components/PressFeatures.astro";
 import "../styles/marysszang.css";
 
 /** Filtri identici alla reference */
@@ -209,7 +210,10 @@ const getAlt = (src, title) => altBySrc[src] ?? `${title} — digital artwork by
         height="910"
       />
     </figure>
+    </footer>
   </section>
+
+  <PressFeatures lang="en" />
 
   <!-- SEZIONE collaborations -->
 <section class="msz-collaborations mt-24" id="collaborations" aria-labelledby="collab-title">
